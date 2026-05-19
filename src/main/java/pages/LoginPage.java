@@ -1,33 +1,42 @@
 package pages;
 
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 
 public class LoginPage {
 
     private Page page;
 
+    //private static final String URL = "https://www.saucedemo.com/";
+
+
+    private final Locator usernameField;
+    private final Locator passwordField;
+    private final Locator loginButton;
+
     public LoginPage(Page page){
         this.page = page;
+        this.usernameField = page.locator("#user-name");
+        this.passwordField = page.locator("#password");
+        this.loginButton = page.locator("#login-button");
     }
 
-    public void navigate(){
-        page.navigate(
-                "https://www.saucedemo.com/");
-    }
+
+
     public void enterUsername(String username) {
-        page.fill("#user-name", username);
+        usernameField.fill(username);
     }
 
     public void enterPassword(String password) {
-        page.fill("#password", password);
+        passwordField.fill(password);
     }
 
     public void clickLogin() {
-        page.click("#login-button");
+        loginButton.click();
     }
 
     public void login(String username, String password) {
-        navigate();
+//        navigate();
         enterUsername(username);
         enterPassword(password);
         clickLogin();

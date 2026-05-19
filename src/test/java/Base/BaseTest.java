@@ -25,6 +25,7 @@ public class BaseTest {
     void setup() {
         context = browser.newContext();
         page = context.newPage();
+        page.navigate("https://www.saucedemo.com/");
     }
 
     @AfterEach
